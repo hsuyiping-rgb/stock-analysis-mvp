@@ -5,6 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>股價買賣點分析 MVP</title>
     <link rel="stylesheet" href="styles.css?v=20260511-firebase" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="theme-color" content="#0d1117" />
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
   </head>
   <body>
     <div class="app-shell">
@@ -234,5 +238,10 @@
       </main>
     </div>
     <script src="app.js?v=20260511-firebase"></script>
+    <script>
+      if ("serviceWorker" in navigator && location.protocol !== "file:") {
+        navigator.serviceWorker.register("sw.js");
+      }
+    </script>
   </body>
 </html>

@@ -30,7 +30,7 @@ node .\etf_holdings.mjs --date 115/07/10   # 抓指定公告日（民國年，�
 
 `api-core.js` 是所有股票資料 API 的實作（Yahoo/Google/MOPS/TWSE OpenAPI/FinMind），`handleRequest()` 是唯一入口，依 pathname 分派到 `/api/yahoo/:symbol`、`/api/google/:symbol`、`/api/mops/:symbol`、`/api/chips/:symbol`、`/api/stock/:symbol`（彙整版）。
 
-- 本機執行：`server.js` 建立 Node HTTP server 呼叫 `handleRequest()`。
+- 本機執行：`server.js` 建立 Node HTTP server 呼叫 `handleRequest()`。前端是可安裝的 PWA（`manifest.webmanifest`、`sw.js`、`icons/`；`sw.js` 刻意不快取任何資料，只在 API 未啟動時回提示頁）。DESKTOP-31QBU95 上有工作排程器「股票API自動啟動」，登入 30 秒後執行 `run_api_server.ps1` 在背景起 server（先等 `G:` 掛好、埠已占用就跳過），log 在 `reports/logs/api-server*.log`；匯出檔 `deploy/股票API自動啟動.xml`。
 - Firebase Cloud Functions 部署：`functions/api-core.js` 是**手動維護的副本**，不是 import——修改 `api-core.js` 的 API 邏輯後必須同步複製到 `functions/api-core.js`，否則本機與雲端行為會分歧（見 `docs/cloud-functions-api.md`）。目前 Functions 部署被 Firebase Blaze 方案卡住，尚未上線。
 - 前端（`index.html`/`app.js`/`styles.css`）另有一份存在 Supabase 表 `stock_analysis_projects`（見 `docs/supabase-page-deployment.md`）作為版本化備份，非即時同步。
 
